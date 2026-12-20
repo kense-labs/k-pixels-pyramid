@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_pyramid_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace pixels_pyramid;
 
 import std;
-import .internal.core;
+import .internal.pixels_pyramid_core;
 
 struct PyramidSpec {
     width:       i64 = 8,
@@ -29,7 +29,7 @@ fn downsample(req: PyramidSpec&) -> PyramidResult {
     if req.width <= 0 || req.height <= 0 || req.width > 16384 || req.height > 16384 {
         return PyramidResult { ok: false, rc: 1, .. };
     }
-    let max_lv = core::max_downsamples(req.width, req.height);
+    let max_lv = pixels_pyramid_core::max_downsamples(req.width, req.height);
     if req.levels < 0 || req.levels > max_lv {
         return PyramidResult { ok: false, rc: 2, .. };
     }
@@ -39,7 +39,7 @@ fn downsample(req: PyramidSpec&) -> PyramidResult {
     for _ in 0..req.levels {
         cw /= 2;
         ch /= 2;
-        mv = core::box2x2(mv, mv, mv, mv);
+        mv = pixels_pyramid_core::box2x2(mv, mv, mv, mv);
     }
     return PyramidResult { ok: true, rc: 0, out_w: cw, out_h: ch, mean_val: mv };
 }
