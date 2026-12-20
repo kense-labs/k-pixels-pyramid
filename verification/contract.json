@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 图像金字塔 2x2 盒式下采样算子，校验输入至少 2x2 与层级边界，并逐级减半尺寸且保持恒定图均值不变。",
+  "domain": "源宽高(1..16)、下采样层级(0..4)共 32 组金字塔验证。",
+  "mutant": [
+    "    if req.levels < 0 || req.levels > max_lv {",
+    "    if req.levels < 0 || req.levels > max_lv + 1 {"
+  ]
+}
