@@ -18,14 +18,14 @@ struct PyramidResult {
     mean_val: i64  = 0,
 }
 
-fn pyramid_diagnostic(rc: i64) -> const u8[:] {
+inline fn pyramid_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_source_dimensions"; }
     if rc == 2 { return "levels_exceed_pyramid_depth"; }
     return "unknown_error";
 }
 
-fn downsample(req: PyramidSpec&) -> PyramidResult {
+inline fn downsample(req: PyramidSpec&) -> PyramidResult {
     if req.width <= 0 || req.height <= 0 || req.width > 16384 || req.height > 16384 {
         return PyramidResult { ok: false, rc: 1, .. };
     }
